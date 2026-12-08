@@ -9,11 +9,11 @@ The model posits that the underlying stock of the derivative will have a lognorm
 For a call price $C$ and put price $P$:
  
 $$
-C = S\,N(d_1) - K e^{-rT} N(d_2)
+C = S\,N(d_1) - X e^{-rT} N(d_2)
 $$
  
 $$
-P = K e^{-rT} N(-d_2) - S\,N(-d_1)
+P = X e^{-rT} N(-d_2) - S\,N(-d_1)
 $$
  
 where
@@ -57,8 +57,8 @@ The model assumes the stock price follows **geometric Brownian motion**, which m
 
 Another assumption of the Black-Scholes Model is that volatility remains constant across strike prices and expirations when pricing an option. 
 
-$$C = S\,N(d_1) - X e^{-rt}\,N(d_2)$$
-$$P = X e^{-rT} N(-d_2) - S_0 N(-d_1)$$
+$$C = S\,N(d_1) - X e^{-rT}\,N(d_2)$$
+$$P = X e^{-rT} N(-d_2) - S\,N(-d_1)$$
 
 where
 
@@ -66,7 +66,7 @@ $$d_1 = \frac{\ln\left(\frac{S}{X}\right) + \left(r + \frac{\sigma^2}{2}\right)t
 
 - The formula takes σ as a standalone input, independent of an option’s strike or time to expiry. This implies that the model uses the same volatility to price a 1-week option and a 6-month option, deep out-of-the-money and in-the-money options upon the assumption that volatility doesn’t change with strike or expiry.
 
-This project will investigate both assumptions stated above by analysing real option chains and interpreting the findings.
+This project will investigate both assumptions stated above by analysing real option chains and historical returns and interpreting the findings.
 
 ## 3. Investigating the Assumptions
 
@@ -82,7 +82,7 @@ The Black-Scholes model allows us to set a price for an option based on these va
 
 The formula takes volatility as a standalone value, independent of any other variables. The model therefore assumes that volatility remains constant when pricing an option. I chose to investigate this assumption by observing the relationship between an option's **implied volatility** and its strike price ($X$) and time to expiry ($t$).
 
-The first four variables are set by the market, so if we already know the price of the option, we can substitute our values to get back the volatility of that option. This is the **implied volatility**.
+The first four variables are observable, so if we already know this information about the option, we can substitute our values to get back the volatility of that option. This is the **implied volatility**.
 
 I solved for the implied volatility of real SPY options from a market snapshot taken on 12 November 2026, across expiries from 29 days to about 6 months (169 days) after the snapshot. I used this to plot implied volatility against the 'moneyness' of an option (its strike divided by the spot price) and the time to expiry.
 
@@ -110,7 +110,7 @@ The 3D surface shows how the implied volatility of an option varies with its str
 #### Observations
 
 - The plot produces a 'skew'
-- Implied volatility is highest for OTM put options, reaching 33.95% at a strike price of 610
+- Within the tested moneyness range, implied volatility is highest for OTM put options, reaching 33.95% at a strike price of 610
 - It falls steadily toward spot, reaching about 14% near-the-money
 - Beyond spot, implied volatility continues to fall for OTM calls until reaching a minimum of about 11.5% at a moneyness of about 1.06
 - It then rises to about 16% at the highest strike of 885
@@ -119,7 +119,7 @@ The plot implies that options with lower moneyness (those further out-of-the-mon
 
 We know that the model also assumes that the log returns of the underlying asset are normally distributed, with a single fixed volatility. A normal distribution is symmetric, so under this assumption equally large rises and falls are equally likely.
 
-However, the curve produced here is asymmetric, with implied volatility considerably higher at low strikes than at equally distant high strikes. This is inconsistent with the normal distribution assumption and suggests option prices reflect a different distribution of outcomes.
+However, the curve produced here is asymmetric, with implied volatility considerably higher at low strikes than at equally distant high strikes. This skew shows the market-implied (risk-neutral) distribution is not symmetric and is inconsistent with the normal distribution assumption, suggesting that option prices reflect a different distribution of outcomes.
 
 To further investigate this assumption, we will compare SPY's historic returns with a normal distribution, testing whether features suggested by the option prices also appear in past data.
 
