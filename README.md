@@ -204,7 +204,7 @@ To better examine the nature of the real-return tails, we can plot the same hist
 
 In this plot, each day’s real return is plotted against where a normal distribution would put a day of that rank. 
 
-![QQ-Plot of SPY daily log returns against the normal distribution](images/SPY-log_returns_QQ_plot.png)
+![QQ-Plot of SPY daily log returns against the normal distribution](images/SPY_log_returns_QQ_plot.png)
 
 Here, the tails are shown much clearer to deviate from the normal line. Fat tails can be observed.
 
