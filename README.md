@@ -165,4 +165,58 @@ The figure implies that options with a shorter time to maturity have higher impl
 
 ### 3.2 Testing the Distributional Assumption
 
-... *(To be added along with final interpretations and explanations of the data against the model)*
+##### Setup
+
+I pulled real-world SPY data from Yahoo Finance dating from 1993 to present to analyse against what the Black-Scholes model predicts.
+I didn’t omit any real-world data e.g. 2008 / 2020 market crashes as this could provide valid evidence against the model’s assumptions.  
+
+I computed log returns by taking the log of the close price at the date divided by the previous close.
+- Black-Scholes makes its normal distribution assumption about log returns
+- Therefore we calculate the daily log returns of historical data to use as data points  
+
+I computed mean & standard deviation:
+- The normal distribution is defined by these variables
+- We will therefore plot the respective distributions around this mean and standard deviation
+
+#### Real-Returns Histogram with Normal Curve Overlay
+
+- Real daily log returns were plotted as histogram bars 
+- A normal distribution with the same mean and sd of the real returns were plotted overlaying the histogram 
+
+![SPY daily log returns histogram with normal curve overlay](images/real_histogram_with_normal_overlay.png)
+
+**Observations**
+- The peak of the histogram is noticeably taller than the normal curve
+- The shoulders of the histogram fall slightly under the curve 
+- The tails are slightly heavier but are hardly visible on this plot
+
+To better examine the nature of the real-return tails, we can plot the same histogram against a log y-axis which will make smaller values more readable.
+
+![SPY daily log returns histogram with normal curve overlay on a log y-axis](images/real_histogram_with_normal_overlay_logyaxis.png)
+
+**Observations**
+- Beyond about +/- 0.04, the real bars sit well above the normal curve
+- Log moves of +/- 10% occur 
+- The normal distribution calculates the probability of this occurring to be effectively zero (far less than one in a trillion) 
+- The most extreme moves were at 2020-03-16 and 2008-10-13, both crisis events
+
+#### Quantile-Quantile (QQ) Plot
+
+In this plot, each day’s real return is plotted against where a normal distribution would put a day of that rank. 
+
+![QQ-Plot of SPY daily log returns against the normal distribution](images/SPY-log_returns_QQ_plot.png)
+
+Here, the tails are shown much clearer to deviate from the normal line. Fat tails can be observed.
+
+## 4. Interpreting and explaining results
+
+Findings from the data have shown evidence that is consistent with the hypothesis that the Black-Scholes model’s assumptions are not consistent with real-world markets.
+
+The first being the shape of the plot of implied volatility against strike price. By observing that it is not flat, we can suggest that no single volatility therefore produces the prices of the market’s options. Furthermore, in my SPY data, implied volatility was highest for deep out-of-the-money put options and lower near the money and for calls. Why does volatility seem to change for different options?
+
+It is relevant to recall the definition of implied volatility here. We know that implied volatility is derived from inputting the relevant variables, including the option price, from an options contract into the Black-Scholes formula and solving for the volatility parameter. Since the option price itself is set by traders buying and selling based on their expectations of future risk, it is often agreed that implied volatility represents the forward-looking estimate of how much an asset’s price will move in the future.
+
+Since implied volatility was higher for out-of-the-money puts, we can infer from the meaning of implied volatility that the market views downward movements in price as much more likely than the Black-Scholes model assumes since the option prices reflect a high demand for crash protection. Particularly, this brings us to question the assumption that log returns are normally distributed .This assumption suggests an equally likely probability of both downward and upward movements in stock price, yet the skew is consistent with the idea that the market prices in more weight on large falls than a lognormal distribution would.
+
+In addition, by observing the histogram for daily SPY log returns over 8524 days, specifically the log y-axis graph, it is clear that the real data has heavier tails than the normal curve with the same mean and standard deviation. There were 52 total days beyond 4 standard deviations where the expected number from the normal distribution would be 0.54 days, roughly 100 times as many. This is consistent with the idea that Black-Scholes underestimates the probability of extreme moves and is inadequate in its assumption that log returns are normally distributed. 
+
